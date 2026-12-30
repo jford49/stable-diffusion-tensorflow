@@ -22,13 +22,13 @@ class StableDiffusion:
         self.img_width = img_width
         self.tokenizer = SimpleTokenizer()
 
-        print("get_models(",img_height, img_width, ")")
+        #print("get_models(",img_height, img_width, ")")
         text_encoder, diffusion_model, decoder, encoder = get_models(img_height, img_width, download_weights=download_weights)
         self.text_encoder = text_encoder
         self.diffusion_model = diffusion_model
         self.decoder = decoder
         self.encoder = encoder
-        print("got models")
+        #print("got models")
 
         if jit_compile:
             self.text_encoder.compile(jit_compile=True)
@@ -627,18 +627,18 @@ def get_models(img_height, img_width, download_weights=True):
     n_w = img_width // 8
 
     # Create text encoder
-    print("Create text encoder")
-    print("Create input_word_ids")
+    #print("Create text encoder")
+    #print("Create input_word_ids")
     input_word_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
-    print("Create input_pos_ids")
+    #print("Create input_pos_ids")
     input_pos_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
-    print("Create embeds")
+    #print("Create embeds")
     embeds = CLIPTextTransformer()([input_word_ids, input_pos_ids])
-    print("Create Model")
+    #print("Create Model")
     text_encoder = keras.models.Model([input_word_ids, input_pos_ids], embeds)
 
     # Creation diffusion UNet
-    print("Create diffusion UNet")
+    #print("Create diffusion UNet")
     context = keras.layers.Input((MAX_TEXT_LEN, 768))
     t_emb = keras.layers.Input((320,))
     latent = keras.layers.Input((n_h, n_w, 4))
@@ -648,7 +648,7 @@ def get_models(img_height, img_width, download_weights=True):
     )
 
     # Create decoder
-    print("Create decoder")
+    #print("Create decoder")
     latent = keras.layers.Input((n_h, n_w, 4))
     decoder = Decoder()
     decoder = keras.models.Model(latent, decoder(latent))
@@ -681,5 +681,5 @@ def get_models(img_height, img_width, download_weights=True):
         decoder.load_weights(decoder_weights_fpath)
         encoder.load_weights(encoder_weights_fpath)
         
-    print("get_models return")
+    #print("get_models return")
     return text_encoder, diffusion_model, decoder , encoder
