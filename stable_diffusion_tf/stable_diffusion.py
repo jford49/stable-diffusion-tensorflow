@@ -22,11 +22,13 @@ class StableDiffusion:
         self.img_width = img_width
         self.tokenizer = SimpleTokenizer()
 
+        print("get_models(",img_height, img_width, ")")
         text_encoder, diffusion_model, decoder, encoder = get_models(img_height, img_width, download_weights=download_weights)
         self.text_encoder = text_encoder
         self.diffusion_model = diffusion_model
         self.decoder = decoder
         self.encoder = encoder
+        print("got models")
 
         if jit_compile:
             self.text_encoder.compile(jit_compile=True)
