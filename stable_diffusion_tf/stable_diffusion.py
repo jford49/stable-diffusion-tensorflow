@@ -627,12 +627,14 @@ def get_models(img_height, img_width, download_weights=True):
     n_w = img_width // 8
 
     # Create text encoder
+    print("Create text encoder")
     input_word_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
     input_pos_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
     embeds = CLIPTextTransformer()([input_word_ids, input_pos_ids])
     text_encoder = keras.models.Model([input_word_ids, input_pos_ids], embeds)
 
     # Creation diffusion UNet
+    print("Create diffusion UNet")
     context = keras.layers.Input((MAX_TEXT_LEN, 768))
     t_emb = keras.layers.Input((320,))
     latent = keras.layers.Input((n_h, n_w, 4))
@@ -642,6 +644,7 @@ def get_models(img_height, img_width, download_weights=True):
     )
 
     # Create decoder
+    print("Create decoder")
     latent = keras.layers.Input((n_h, n_w, 4))
     decoder = Decoder()
     decoder = keras.models.Model(latent, decoder(latent))
@@ -673,4 +676,6 @@ def get_models(img_height, img_width, download_weights=True):
         diffusion_model.load_weights(diffusion_model_weights_fpath)
         decoder.load_weights(decoder_weights_fpath)
         encoder.load_weights(encoder_weights_fpath)
+        
+    print("get_models return")
     return text_encoder, diffusion_model, decoder , encoder
