@@ -628,9 +628,13 @@ def get_models(img_height, img_width, download_weights=True):
 
     # Create text encoder
     print("Create text encoder")
+    print("Create input_word_ids")
     input_word_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
+    print("Create input_pos_ids")
     input_pos_ids = keras.layers.Input(shape=(MAX_TEXT_LEN,), dtype="int32")
+    print("Create embeds")
     embeds = CLIPTextTransformer()([input_word_ids, input_pos_ids])
+    print("Create Model")
     text_encoder = keras.models.Model([input_word_ids, input_pos_ids], embeds)
 
     # Creation diffusion UNet
